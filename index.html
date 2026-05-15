@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The WebSwan | Referral Form — Carl Jean Baptiste</title>
+  <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiV2ViU3dhbiBSZWZlcnJhbCIsInNob3J0X25hbWUiOiJXUyBSZWZlcnJhbCIsInN0YXJ0X3VybCI6Ii8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMjI4QTlBIiwidGhlbWVfY29sb3IiOiIjMjI4QTlBIiwiaWNvbnMiOlt7InNyYyI6Imh0dHBzOi8vZDE0dGFsOGJjaG41OW8uY2xvdWRmcm9udC5uZXQvSzJxbkN4WTNQQ2tGOGQtektar..hcEZlSUlKOUNFdENYWGwzazJMUXVxRjZBL3JzOmZpbGw6NzAwOjQ2NjoxL3BsYWluL2h0dHBzOi8vMDJmMGE1NmVmNDZkOTNmMDNjOTAtMjJhYzVmMTA3NjIxODc5ZDU2NjdlMGQ3ZWQ1OTViZGIuc3NsLmNmMi5yYWNrY2RuLmNvbS9zaXRlcy83NDE3OC9waG90b3MvMjM0MjM2MDYvR2VtaW5pX0dlbmVyYXRlZF9JbWFnZV90a2ZmbXJ0a2ZmbXJ0a2ZmX29yaWdpbmFsLnBuZyIsInR5cGUiOiJpbWFnZS9wbmciLCJzaXplcyI6IjE5MngxOTIifV19">
+  <meta name="theme-color" content="#228A9A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="WS Referral">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky:    #AAE0EC;
+      --ocean:  #228A9A;
+      --deep:   #0c5260;
+      --white:  #ffffff;
+      --light:  #f0fafd;
+      --border: rgba(34,138,154,0.18);
+      --shadow: 0 8px 32px rgba(34,138,154,0.13);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      background: #228A9A;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--deep);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER IMAGE ── */
+    .ws-hero {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ws-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .ws-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(8,77,99,0.25) 0%, rgba(8,77,99,0.65) 100%);
+    }
+
+    /* ── TITLE CARD ── */
+    .ws-title-card {
+      background: #AAE0EC;
+      text-align: center;
+      padding: 1.75rem 1.5rem 1.5rem;
+      position: relative;
+    }
+
+    .ws-title-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 30px,
+        rgba(34,138,154,0.06) 30px,
+        rgba(34,138,154,0.06) 60px
+      );
+      pointer-events: none;
+    }
+
+    .ws-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--deep);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ws-director {
+      font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+      font-weight: 500;
+      color: var(--deep);
+      margin-top: 0.4rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ws-divider {
+      width: 50px;
+      height: 2px;
+      background: var(--ocean);
+      margin: 0.85rem auto 0;
+      border-radius: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── FORM CONTAINER ── */
+    .ws-form-wrap {
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 2.5rem;
+    }
+
+    .ws-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 480px) {
+      .ws-card { padding: 1.5rem 1.25rem; }
+    }
+
+    .ws-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ocean);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--sky);
+    }
+
+    /* ── FIELDS ── */
+    .ws-field {
+      margin-bottom: 1.1rem;
+    }
+
+    .ws-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ocean);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .ws-field input,
+    .ws-field select,
+    .ws-field textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--deep);
+      background: var(--light);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .ws-field select {
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c6682' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+      padding-right: 2rem;
+      background-color: var(--light);
+    }
+
+    .ws-field input:focus,
+    .ws-field select:focus,
+    .ws-field textarea:focus {
+      outline: none;
+      border-color: var(--ocean);
+      box-shadow: 0 0 0 3px rgba(12,102,130,0.12);
+      background: var(--white);
+    }
+
+    /* URL prefix field */
+    .ws-url-wrap {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .ws-url-prefix {
+      background: var(--ocean);
+      color: var(--white);
+      padding: 0.7rem 0.75rem;
+      border-radius: 8px 0 0 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--ocean);
+      border-right: none;
+    }
+
+    .ws-url-wrap input {
+      border-radius: 0 8px 8px 0;
+      border-left: none;
+    }
+
+    @media (max-width: 400px) {
+      .ws-url-wrap { flex-direction: column; }
+      .ws-url-prefix {
+        border-radius: 8px 8px 0 0;
+        border-right: 1.5px solid var(--ocean);
+        border-bottom: none;
+        justify-content: center;
+      }
+      .ws-url-wrap input { border-radius: 0 0 8px 8px; }
+    }
+
+    /* Section divider */
+    .ws-section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ocean);
+      margin: 1.5rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--sky);
+    }
+
+    /* Hidden section */
+    .ws-website-fields { display: none; }
+    .ws-website-fields.visible { display: block; }
+
+    /* Required star */
+    .req { color: #e05252; margin-left: 2px; }
+
+    /* Submit button */
+    .ws-submit {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, var(--ocean), var(--deep));
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      letter-spacing: 0.03em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .ws-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+    .ws-submit:disabled { background: #aaa; cursor: not-allowed; transform: none; }
+
+    /* Success message */
+    .ws-success {
+      display: none;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .ws-success-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .ws-success h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--ocean);
+      margin-bottom: 0.5rem;
+    }
+
+    .ws-success p {
+      color: var(--deep);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Footer */
+    .ws-footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.75rem;
+      color: var(--ocean);
+      opacity: 0.7;
+    }
+    /* ── Commission Calculator CSS ── */
+    .commission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .commission-card {
+      background: linear-gradient(145deg, #032e42, #054a6b);
+      border: 3px solid rgba(255,215,0,0.5);
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .commission-card:hover {
+      background: linear-gradient(145deg, #054a6b, #076a99);
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 20px rgba(255,215,0,0.3);
+      border-color: #FFD700;
+    }
+    .commission-card.selected {
+      background: linear-gradient(145deg, #0a5a7a, #0d7aaa);
+      border-color: #FFD700;
+      border-width: 3px;
+      box-shadow: 0 0 0 4px rgba(255,215,0,0.4), 0 15px 35px rgba(0,0,0,0.5), 0 0 30px rgba(255,215,0,0.4);
+      transform: translateY(-6px) scale(1.04);
+    }
+    .commission-icon { font-size: 2.4rem; margin-bottom: 10px; }
+    .commission-product-name { font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .commission-full-price { font-size: 14px; color: #FFD700; font-weight: 700; margin-bottom: 4px; }
+    .commission-price-note { font-size: 11px; color: rgba(255,255,255,0.6); text-decoration: line-through; margin-bottom: 4px; }
+    .commission-earn { font-size: 13px; color: rgba(255,255,255,0.9); margin-top: 6px; padding: 5px 8px; background: rgba(255,255,255,0.08); border-radius: 6px; }
+    .commission-earn strong { color: #FFD700; font-size: 15px; }
+    .compliance-tag { display: inline-block; background: rgba(16,185,129,0.4); border: 1px solid #10b981; color: #fff; font-size: 9px; padding: 2px 7px; border-radius: 10px; font-weight: 700; vertical-align: middle; margin-left: 3px; }
+    .compliance-toggle-section { background: linear-gradient(135deg, rgba(3,46,66,0.9), rgba(5,74,107,0.9)); border: 2px solid rgba(255,215,0,0.4); border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+    .compliance-question { font-size: 15px; color: #fff; margin-bottom: 15px; font-weight: 700; text-align: center; }
+    .compliance-options { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .compliance-btn { padding: 12px 22px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); color: #fff; transition: all 0.3s ease; }
+    .compliance-btn.active { background: linear-gradient(135deg, rgba(16,185,129,0.5), rgba(16,185,129,0.3)); border-color: #10b981; }
+    #btnNoCompliance.active { background: linear-gradient(135deg, rgba(239,68,68,0.5), rgba(239,68,68,0.3)); border-color: #ef4444; }
+    .commission-result-box { background: linear-gradient(135deg, #032e42, #043d5a); border: 3px solid #FFD700; border-radius: 18px; padding: 28px; margin-bottom: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 30px rgba(255,215,0,0.15); animation: fadeInUp 0.4s ease; }
+    .result-product-name { font-size: 20px; font-weight: 800; color: #FFD700; text-align: center; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px solid rgba(255,215,0,0.4); }
+    .result-row { display: flex; justify-content: space-between; align-items: center; font-size: 16px; color: #fff; margin-bottom: 10px; font-weight: 600; }
+    .result-divider { border-top: 2px solid rgba(255,215,0,0.5); margin: 14px 0; }
+    .result-total { font-size: 20px; font-weight: 800; color: #FFD700; }
+    .result-note { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 14px; text-align: center; font-style: italic; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; }
+    .commission-disclosure { background: linear-gradient(135deg, rgba(3,46,66,0.8), rgba(5,74,107,0.6)); border: 2px solid rgba(255,215,0,0.3); border-radius: 12px; padding: 20px; font-size: 13px; color: rgba(255,255,255,0.9); line-height: 1.8; }
+    /* 3D Pop overlay */
+    .commission-pop-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(6px); }
+    .commission-pop-overlay.show { display: flex; animation: overlayFadeIn 0.3s ease forwards; }
+    @keyframes overlayFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .commission-pop-card { background: linear-gradient(145deg, #032e42, #054a6b, #032e42); border: 4px solid #FFD700; border-radius: 28px; padding: 50px 45px; text-align: center; max-width: 420px; width: 90%; position: relative; animation: popIn3D 0.6s cubic-bezier(0.175,0.885,0.32,1.275) forwards; box-shadow: 0 0 0 8px rgba(255,215,0,0.15), 0 30px 80px rgba(0,0,0,0.8), 0 0 60px rgba(255,215,0,0.3); }
+    @keyframes popIn3D { 0% { opacity: 0; transform: scale(0.3) rotateX(30deg) translateY(80px); } 60% { opacity: 1; transform: scale(1.08) rotateX(-5deg) translateY(-10px); } 80% { transform: scale(0.97) rotateX(2deg) translateY(4px); } 100% { transform: scale(1) rotateX(0deg) translateY(0); } }
+    .pop-emoji { font-size: 4rem; margin-bottom: 10px; animation: bounceEmoji 0.8s ease 0.4s both; }
+    @keyframes bounceEmoji { 0% { transform: scale(0) rotate(-20deg); } 60% { transform: scale(1.3) rotate(10deg); } 100% { transform: scale(1) rotate(0deg); } }
+    .pop-label { font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.7); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+    .pop-product { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 20px; }
+    .pop-amount { font-size: 5rem; font-weight: 900; color: #FFD700; line-height: 1; margin-bottom: 8px; text-shadow: 0 4px 0 #b8860b, 0 8px 20px rgba(0,0,0,0.6); animation: amountPop 0.5s cubic-bezier(0.175,0.885,0.32,1.275) 0.3s both; }
+    @keyframes amountPop { 0% { transform: scale(0.5); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+    .pop-rate { font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 25px; }
+    .pop-shimmer-bar { height: 4px; background: linear-gradient(90deg, transparent, #FFD700, #FFA500, #FFD700, transparent); border-radius: 2px; margin: 20px 0; background-size: 200% 100%; animation: shimmer 1.5s infinite linear; }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .pop-note { font-size: 12px; color: rgba(255,255,255,0.6); font-style: italic; }
+    .pop-close-bar { position: absolute; bottom: 0; left: 0; height: 5px; background: #FFD700; border-radius: 0 0 24px 24px; width: 100%; transform-origin: left; animation: countdownBar 5s linear forwards; }
+    @keyframes countdownBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<!-- Title Card -->
+<div class="ws-title-card">
+  <div class="ws-brand">🦢 The WebSwan</div>
+  <div class="ws-director">Marketing Director — Carl Jean Baptiste</div>
+  <div class="ws-divider"></div>
+  <!-- PWA Install Button -->
+  <button id="installBtn" style="
+    display:none;
+    margin-top:1rem;
+    background:#0c5260;
+    color:#AAE0EC;
+    border:2px solid #AAE0EC;
+    border-radius:25px;
+    padding:0.55rem 1.4rem;
+    font-family:'DM Sans',sans-serif;
+    font-size:0.82rem;
+    font-weight:700;
+    cursor:pointer;
+    letter-spacing:0.04em;
+    transition:all 0.2s;
+    position:relative;
+    z-index:1;
+  ">
+    📲 Install to Home Screen
+  </button>
+</div>
+
+<!-- Form -->
+<div class="ws-form-wrap">
+  <div class="ws-card">
+
+    <!-- Success Message -->
+    <div class="ws-success" id="successMsg">
+      <div class="ws-success-icon">🎉</div>
+      <h2>Referral Received!</h2>
+      <p>Thank you! Carl will be in touch with your referral shortly.</p>
+    </div>
+
+    <!-- Form -->
+    <form id="referralForm">
+      <div class="ws-card-title">Referral Form</div>
+
+      <!-- CLIENT INFO -->
+      <div class="ws-field">
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text" name="full_name" placeholder="Client's full name" required>
+      </div>
+
+      <div class="ws-field">
+        <label>Business Name</label>
+        <input type="text" name="business_name" placeholder="Client's business name">
+      </div>
+
+      <div class="ws-field">
+        <label>Phone Number <span class="req">*</span></label>
+        <input type="tel" name="phone" placeholder="+1 (000) 000-0000" required>
+      </div>
+
+      <!-- WEBSITE -->
+      <div class="ws-field">
+        <label>Do You Have a Website? <span class="req">*</span></label>
+        <select name="has_website" id="hasWebsite" required onchange="toggleWebsite(this)">
+          <option value="">Select...</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+
+      <div class="ws-website-fields" id="websiteFields">
+        <div class="ws-field">
+          <label>Website URL</label>
+          <div class="ws-url-wrap">
+            <span class="ws-url-prefix">https://www.</span>
+            <input type="text" name="website_url" placeholder="yourdomain.com">
+          </div>
+        </div>
+      </div>
+
+      <!-- REFERRER INFO -->
+      <div class="ws-section-label">Referrer Information</div>
+
+      <div class="ws-field">
+        <label>Who Referred You?</label>
+        <input type="text" name="referrer_name" placeholder="First name or full name">
+      </div>
+
+      <div class="ws-field">
+        <label>Referrer's Phone Number</label>
+        <input type="tel" name="referrer_phone" placeholder="+1 (000) 000-0000">
+      </div>
+
+      <!-- SERVICES -->
+      <div class="ws-section-label">Service Interest</div>
+
+      <div class="ws-field">
+        <label>What Are You Interested In? <span class="req">*</span></label>
+        <select name="interest" required>
+          <option value="">Select a service...</option>
+          <option value="Web Design">Web Design</option>
+          <option value="Phone Application">Phone Application</option>
+          <option value="Landing Page for Lead Generation">Landing Page for Lead Generation</option>
+          <option value="Forms">Forms</option>
+          <option value="Video Advertising">Video Advertising</option>
+          <option value="Online Advertising">Online Advertising</option>
+        </select>
+      </div>
+
+      <!-- CONTACT PREFS -->
+      <div class="ws-section-label">Contact Preferences</div>
+
+      <div class="ws-field">
+        <label>Best Time to Reach <span class="req">*</span></label>
+        <select name="best_time" required>
+          <option value="">Select...</option>
+          <option value="Morning">Morning</option>
+          <option value="Afternoon">Afternoon</option>
+          <option value="Evening">Evening</option>
+        </select>
+      </div>
+
+      <div class="ws-field">
+        <label>Best Way to Reach <span class="req">*</span></label>
+        <select name="best_way" required>
+          <option value="">Select...</option>
+          <option value="Call">Call</option>
+          <option value="Text">Text</option>
+          <option value="WhatsApp">WhatsApp</option>
+        </select>
+      </div>
+
+      <button type="submit" class="ws-submit" id="submitBtn">
+        Submit Referral 🦢
+      </button>
+    </form>
+
+  </div>
+</div>
+
+<div class="ws-footer">
+  © 2026 The WebSwan · Designed by Tania Domingue
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     HIDDEN COMMISSION SECTION — Click the lock 7 times
+══════════════════════════════════════════════════════ -->
+
+<!-- Hidden lock trigger -->
+<div style="text-align:center; padding: 1.5rem 0 0.5rem;">
+  <button id="lockTrigger" title="Tap to unlock" aria-label="Hidden access"
+    style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:50%;width:44px;height:44px;font-size:1.4rem;cursor:pointer;transition:all 0.2s;user-select:none;display:inline-flex;align-items:center;justify-content:center;">
+    🔒
+  </button>
+  <div id="lockCounter" style="font-size:0.7rem;color:rgba(255,255,255,0.5);margin-top:4px;letter-spacing:0.05em;height:16px;"></div>
+</div>
+
+<!-- Commission Section — hidden until 7 clicks -->
+<div id="commissionSection" style="display:none; padding: 0 1.25rem 2rem;">
+  <div style="
+    background: rgba(45,165,181,0.85);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 2px solid rgba(255,255,255,0.2);
+    animation: fadeInUp 0.5s ease;
+  ">
+
+    <!-- Exit Back Office Button -->
+    <div style="text-align:right; margin-bottom:16px;">
+      <button onclick="document.getElementById('commissionSection').style.display='none'; window.scrollTo({top:0,behavior:'smooth'});"
+        style="background:#032e42;color:#fff;border:2px solid rgba(255,255,255,0.3);border-radius:8px;padding:8px 18px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;">
+        ✖ Exit Back Office
+      </button>
+    </div>
+
+    <div style="text-align:center; margin-bottom:30px; padding-bottom:20px; border-bottom:2px solid rgba(255,255,255,0.3);">
+      <h2 style="font-size:32px; font-weight:900; color:#fff; margin-bottom:10px; text-shadow:2px 2px 4px rgba(0,0,0,0.3);">💰 Estimate Your Commission</h2>
+      <p style="font-size:15px; color:#fff; margin-top:8px; opacity:0.95;">Select a product below to see your 10% referral commission</p>
+    </div>
+
+    <!-- Product Cards Grid -->
+    <div class="commission-grid">
+
+      <!-- Standard Website: commission on $999 (not $1398 — no commission on compliance setup) -->
+      <div class="commission-card" onclick="selectProduct(this)" data-price="999" data-name="Standard Website" data-has-compliance="false" data-price-no-compliance="999">
+        <div class="commission-icon">🌐</div>
+        <div class="commission-product-name">Standard Website</div>
+        <div class="commission-full-price">$1,398 <span class="compliance-tag">ADA Included</span></div>
+        <div class="commission-earn">You earn: <strong>$99.90</strong></div>
+      </div>
+
+      <!-- Phone Application -->
+      <div class="commission-card" onclick="selectProduct(this)" data-price="3500" data-name="Phone Application" data-has-compliance="false" data-price-no-compliance="3500">
+        <div class="commission-icon">📱</div>
+        <div class="commission-product-name">Phone Application</div>
+        <div class="commission-full-price">$3,500</div>
+        <div class="commission-earn">You earn: <strong>$350.00</strong></div>
+      </div>
+
+      <!-- Phone Application Promo -->
+      <div class="commission-card" onclick="selectProduct(this)" data-price="1064" data-name="Phone Application (Promo)" data-has-compliance="false" data-price-no-compliance="1064">
+        <div class="commission-icon">📱</div>
+        <div class="commission-product-name">Phone Application <span style="font-size:10px;background:rgba(255,165,0,0.4);border:1px solid #FFA500;padding:2px 6px;border-radius:8px;margin-left:3px;">PROMO</span></div>
+        <div class="commission-full-price">$1,064</div>
+        <div class="commission-price-note">Regular $3,500</div>
+        <div class="commission-earn">You earn: <strong>$106.40</strong></div>
+      </div>
+
+      <!-- Premium Package: commission on $4,599 (no commission on compliance setup) -->
+      <div class="commission-card" onclick="selectProduct(this)" data-price="4599" data-name="Premium Package" data-has-compliance="false" data-price-no-compliance="4599">
+        <div class="commission-icon">⭐</div>
+        <div class="commission-product-name">Premium Package</div>
+        <div class="commission-full-price">$4,899 <span class="compliance-tag">ADA Included</span></div>
+        <div class="commission-earn">You earn: <strong>$459.90</strong></div>
+      </div>
+
+      <!-- Ad Campaign Video -->
+      <div class="commission-card" onclick="selectProduct(this)" data-price="899" data-name="Ad Campaign Video" data-has-compliance="false" data-price-no-compliance="899">
+        <div class="commission-icon">🎬</div>
+        <div class="commission-product-name">Ad Campaign Video</div>
+        <div class="commission-full-price">$899</div>
+        <div class="commission-earn">You earn: <strong>$89.90</strong></div>
+      </div>
+
+      <!-- Landing Page: commission on $799 -->
+      <div class="commission-card" onclick="selectProduct(this)" data-price="799" data-name="Landing Page" data-has-compliance="false" data-price-no-compliance="799">
+        <div class="commission-icon">🖥️</div>
+        <div class="commission-product-name">Landing Page</div>
+        <div class="commission-full-price">$799</div>
+        <div class="commission-earn">You earn: <strong>$79.90</strong></div>
+      </div>
+
+      <!-- E-Commerce Website -->
+      <div class="commission-card" onclick="selectProduct(this)" data-price="1898" data-name="E-Commerce Website" data-has-compliance="false" data-price-no-compliance="1898">
+        <div class="commission-icon">🛒</div>
+        <div class="commission-product-name">E-Commerce Website</div>
+        <div class="commission-full-price">$1,898 <span class="compliance-tag">ADA Included</span></div>
+        <div class="commission-earn">You earn: <strong>$189.80</strong></div>
+      </div>
+
+      <!-- Full Page Online Advertising Standalone -->
+      <div class="commission-card" onclick="selectProduct(this)" data-price="559" data-name="Full Page Online Advertising (Standalone)" data-has-compliance="false" data-price-no-compliance="559">
+        <div class="commission-icon">📢</div>
+        <div class="commission-product-name">Full Page Online Advertising <span style="font-size:10px;background:rgba(45,165,181,0.4);border:1px solid #2DA5B5;padding:2px 6px;border-radius:8px;margin-left:3px;font-weight:700;">STANDALONE</span></div>
+        <div class="commission-full-price">$559 <span style="font-size:9px;background:rgba(45,165,181,0.4);border:1px solid #2DA5B5;padding:2px 6px;border-radius:8px;margin-left:3px;font-weight:700;">SET UP FEE</span></div>
+        <div class="commission-earn">You earn: <strong>$55.90</strong></div>
+      </div>
+
+    </div>
+
+    <!-- Commission Result Box -->
+    <div class="commission-result-box" id="commissionResult" style="display:none;">
+      <div class="result-product-name" id="resultProductName"></div>
+      <div class="result-row"><span>Commission Base Price:</span><span id="resultPrice"></span></div>
+      <div class="result-row"><span>Commission Rate:</span><span>10%</span></div>
+      <div class="result-divider"></div>
+      <div class="result-row result-total"><span>💰 Your Estimated Commission:</span><span id="resultCommission"></span></div>
+      <div class="result-note" id="resultNote"></div>
+    </div>
+
+    <!-- Disclosure -->
+    <div class="commission-disclosure">
+      <strong>💡 Commission Disclosure:</strong> Commission is calculated on the base package price, excluding ADA State Compliance setup fees. The Standard Website commission is based on $999 and the Premium Package commission is based on $4,599 — the compliance setup fee portion is excluded from commission eligibility.
+      <p style="margin-top:12px;font-size:14px;opacity:0.95;">
+        💳 <strong>Payment Plan Policy:</strong> If a client chooses a payment plan, your commission is calculated on the <strong>initial deposit only</strong>. Example: if the project total is $2,000 and the client pays a $1,000 deposit with the remaining balance on installments, your commission is <strong>$100</strong> (10% of the $1,000 deposit). The remaining installments are not eligible for additional commission.
+      </p>
+      <p style="margin-top:12px;font-size:14px;opacity:0.95;">
+        💡 <strong>10% commission is paid for any website, ad campaign, advertising, or phone application when the project is sold and paid.</strong> Commission is <strong>not eligible</strong> on subscription-only payments. The standalone full page advertising setup fee applies when a client purchases advertising only, without a website bundle.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Commission 3D Pop Overlay -->
+<div class="commission-pop-overlay" id="commissionPopOverlay" onclick="closeCommissionPop()">
+  <div class="commission-pop-card" id="commissionPopCard">
+    <div class="pop-emoji">💰</div>
+    <div class="pop-label">Your Estimated Commission</div>
+    <div class="pop-product" id="popProductName"></div>
+    <div class="pop-amount" id="popAmount"></div>
+    <div class="pop-rate">10% referral commission</div>
+    <div class="pop-shimmer-bar"></div>
+    <div class="pop-note" id="popNote"></div>
+    <div class="pop-close-bar" id="popCloseBar"></div>
+  </div>
+</div>
+
+<script>
+  /* ── PWA Install Button ── */
+  var deferredPrompt = null;
+  var installBtn = document.getElementById('installBtn');
+
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'inline-block';
+  });
+
+  installBtn.addEventListener('click', function() {
+    if (!deferredPrompt) {
+      // Fallback for iOS Safari — show instructions
+      alert('To install:\n\niOS Safari: Tap the Share button ⬆️ then "Add to Home Screen"\n\nAndroid Chrome: Tap the menu ⋮ then "Add to Home Screen"');
+      return;
+    }
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(result) {
+      if (result.outcome === 'accepted') {
+        installBtn.style.display = 'none';
+      }
+      deferredPrompt = null;
+    });
+  });
+
+  // Show install button on iOS where beforeinstallprompt doesn't fire
+  var isIOS = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
+  var isInStandaloneMode = window.navigator.standalone;
+  if (isIOS && !isInStandaloneMode) {
+    installBtn.style.display = 'inline-block';
+  }
+
+  /* ── Lock: 7 consecutive clicks ── */
+  var lockClicks = 0;
+  var lockTimer  = null;
+  var popTimer   = null;
+  var calcState  = { name: '', price: 0, priceNoCompliance: 0, hasCompliance: false, withCompliance: true };
+
+  document.getElementById('lockTrigger').addEventListener('click', function() {
+    lockClicks++;
+    clearTimeout(lockTimer);
+
+    var counter = document.getElementById('lockCounter');
+    if (lockClicks < 7) {
+      this.style.opacity = 0.18 + (lockClicks * 0.1);
+      counter.textContent = lockClicks + ' of 7';
+      lockTimer = setTimeout(function() {
+        lockClicks = 0;
+        document.getElementById('lockTrigger').style.opacity = 0.18;
+        counter.textContent = '';
+      }, 2000);
+    } else {
+      lockClicks = 0;
+      counter.textContent = '';
+      this.style.opacity  = 0.18;
+      var section = document.getElementById('commissionSection');
+      section.style.display = 'block';
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  window.selectProduct = function(card) {
+    document.querySelectorAll('.commission-card').forEach(function(c) { c.classList.remove('selected'); });
+    card.classList.add('selected');
+    calcState.name              = card.getAttribute('data-name');
+    calcState.price             = parseFloat(card.getAttribute('data-price'));
+    calcState.priceNoCompliance = parseFloat(card.getAttribute('data-price-no-compliance'));
+    calcState.hasCompliance     = card.getAttribute('data-has-compliance') === 'true';
+    calcState.withCompliance    = true;
+    var toggleSection = document.getElementById('complianceToggle');
+    if (calcState.hasCompliance) {
+      toggleSection.style.display = 'block';
+      document.getElementById('btnWithCompliance').classList.add('active');
+      document.getElementById('btnNoCompliance').classList.remove('active');
+    } else {
+      toggleSection.style.display = 'none';
+    }
+    updateCommissionResult();
+    showCommissionPop();
+  };
+
+  window.setCompliance = function(val) {
+    calcState.withCompliance = val;
+    document.getElementById('btnWithCompliance').classList.toggle('active', val);
+    document.getElementById('btnNoCompliance').classList.toggle('active', !val);
+    updateCommissionResult();
+    showCommissionPop();
+  };
+
+  function updateCommissionResult() {
+    var resultBox  = document.getElementById('commissionResult');
+    resultBox.style.display = 'block';
+    var price      = (calcState.hasCompliance && !calcState.withCompliance) ? calcState.priceNoCompliance : calcState.price;
+    var commission = price * 0.10;
+    document.getElementById('resultProductName').textContent = '🛍️ ' + calcState.name;
+    document.getElementById('resultPrice').textContent       = '$' + price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.getElementById('resultCommission').textContent  = '$' + commission.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var note = '';
+    if (calcState.hasCompliance && !calcState.withCompliance) {
+      note = '⚠️ Commission reduced because client opted out of ADA State Compliance.';
+    } else if (calcState.hasCompliance) {
+      note = '✅ Full commission — ADA State Compliance is included in this package.';
+    } else {
+      note = '✅ Commission applies upon payment of the package or setup fee.';
+    }
+    document.getElementById('resultNote').textContent = note;
+  }
+
+  function showCommissionPop() {
+    var price      = (calcState.hasCompliance && !calcState.withCompliance) ? calcState.priceNoCompliance : calcState.price;
+    var commission = price * 0.10;
+    var overlay    = document.getElementById('commissionPopOverlay');
+    var card       = document.getElementById('commissionPopCard');
+    var newCard    = card.cloneNode(true);
+    overlay.replaceChild(newCard, card);
+    document.getElementById('popProductName').textContent = calcState.name;
+    document.getElementById('popAmount').textContent      = '$' + commission.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.getElementById('popNote').textContent        = (calcState.hasCompliance && !calcState.withCompliance) ? '⚠️ Reduced — client opted out of ADA Compliance' : '✅ Tap anywhere to dismiss';
+    overlay.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    if (popTimer) clearTimeout(popTimer);
+    popTimer = setTimeout(window.closeCommissionPop, 5000);
+  }
+
+  window.closeCommissionPop = function() {
+    var overlay = document.getElementById('commissionPopOverlay');
+    overlay.classList.remove('show');
+    document.body.style.overflow = 'auto';
+    if (popTimer) clearTimeout(popTimer);
+  };
+
+  function toggleWebsite(select) {
+    var fields = document.getElementById('websiteFields');
+    fields.classList.toggle('visible', select.value === 'Yes');
+  }
+
+  document.getElementById('referralForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    var f = this;
+    var name      = f.full_name.value;
+    var biz       = f.business_name.value || 'N/A';
+    var phone     = f.phone.value;
+    var hasWeb    = f.has_website.value;
+    var urlInput  = f.website_url ? f.website_url.value : '';
+    var url       = (hasWeb === 'Yes' && urlInput) ? 'https://www.' + urlInput : 'N/A';
+    var refName   = f.referrer_name.value || 'Not provided';
+    var refPhone  = f.referrer_phone.value || 'Not provided';
+    var interest  = f.interest.value;
+    var bestTime  = f.best_time.value;
+    var bestWay   = f.best_way.value;
+
+    var msg =
+      '🦢 NEW WEBSWAN REFERRAL\n' +
+      'From: Carl Jean Baptiste\n\n' +
+      '👤 CLIENT\n' +
+      'Name: ' + name + '\n' +
+      'Business: ' + biz + '\n' +
+      'Phone: ' + phone + '\n' +
+      'Website: ' + (hasWeb === 'Yes' ? url : 'No') + '\n\n' +
+      '👥 REFERRED BY\n' +
+      'Name: ' + refName + '\n' +
+      'Phone: ' + refPhone + '\n\n' +
+      '🎯 INTEREST: ' + interest + '\n' +
+      '📞 Best Time: ' + bestTime + '\n' +
+      '💬 Best Way: ' + bestWay;
+
+    var encoded = encodeURIComponent(msg);
+
+    // SMS to first number
+    var a1 = document.createElement('a');
+    a1.href = 'sms:+14158770687?body=' + encoded;
+    a1.style.display = 'none';
+    document.body.appendChild(a1);
+    a1.click();
+    document.body.removeChild(a1);
+
+    // SMS to second number after short delay
+    setTimeout(function() {
+      var a2 = document.createElement('a');
+      a2.href = 'sms:+15165785460?body=' + encoded;
+      a2.style.display = 'none';
+      document.body.appendChild(a2);
+      a2.click();
+      document.body.removeChild(a2);
+    }, 1000);
+
+    // Show success
+    setTimeout(function() {
+      document.getElementById('referralForm').style.display = 'none';
+      var successMsg = document.getElementById('successMsg');
+      successMsg.style.display = 'block';
+      successMsg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 1500);
+  });
+</script>
+
+</body>
+</html>
