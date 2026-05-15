@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>The WebSwan | Referral Form — Carl Jean Baptiste</title>
+  <title>The WebSwan | Referral Form</title>
   <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiV2ViU3dhbiBSZWZlcnJhbCIsInNob3J0X25hbWUiOiJXUyBSZWZlcnJhbCIsInN0YXJ0X3VybCI6Ii8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMjI4QTlBIiwidGhlbWVfY29sb3IiOiIjMjI4QTlBIiwiaWNvbnMiOlt7InNyYyI6Imh0dHBzOi8vZDE0dGFsOGJjaG41OW8uY2xvdWRmcm9udC5uZXQvSzJxbkN4WTNQQ2tGOGQtektar..hcEZlSUlKOUNFdENYWGwzazJMUXVxRjZBL3JzOmZpbGw6NzAwOjQ2NjoxL3BsYWluL2h0dHBzOi8vMDJmMGE1NmVmNDZkOTNmMDNjOTAtMjJhYzVmMTA3NjIxODc5ZDU2NjdlMGQ3ZWQ1OTViZGIuc3NsLmNmMi5yYWNrY2RuLmNvbS9zaXRlcy83NDE3OC9waG90b3MvMjM0MjM2MDYvR2VtaW5pX0dlbmVyYXRlZF9JbWFnZV90a2ZmbXJ0a2ZmbXJ0a2ZmX29yaWdpbmFsLnBuZyIsInR5cGUiOiJpbWFnZS9wbmciLCJzaXplcyI6IjE5MngxOTIifV19">
   <meta name="theme-color" content="#228A9A">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -104,6 +104,53 @@
       background: var(--ocean);
       margin: 0.85rem auto 0;
       border-radius: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── ACTION BUTTONS ── */
+    .ws-action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-top: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ws-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #0c5260;
+      color: #AAE0EC;
+      border: 2px solid #AAE0EC;
+      border-radius: 25px;
+      padding: 0.55rem 1.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .ws-action-btn:hover {
+      background: #AAE0EC;
+      color: #0c5260;
+      transform: translateY(-1px);
+    }
+
+    /* Share URL row */
+    .ws-share-row {
+      margin-top: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
       position: relative;
       z-index: 1;
     }
@@ -294,6 +341,9 @@
       color: var(--ocean);
       opacity: 0.7;
     }
+
+
+
     /* ── Commission Calculator CSS ── */
     .commission-grid {
       display: grid;
@@ -370,31 +420,34 @@
 <!-- Title Card -->
 <div class="ws-title-card">
   <div class="ws-brand">🦢 The WebSwan</div>
-  <div class="ws-director">Marketing Director — Carl Jean Baptiste</div>
+  <div class="ws-director">WebSwan Collaboration</div>
   <div class="ws-divider"></div>
 
-  <!-- Install Button -->
-  <button id="installBtn" onclick="handleInstall()" style="
-    display:inline-block;
-    margin-top:1rem;
-    background:#0c5260;
-    color:#AAE0EC;
-    border:2px solid #AAE0EC;
-    border-radius:25px;
-    padding:0.55rem 1.4rem;
-    font-family:'DM Sans',sans-serif;
-    font-size:0.82rem;
-    font-weight:700;
-    cursor:pointer;
-    letter-spacing:0.04em;
-    transition:all 0.2s;
-    position:relative;
-    z-index:1;">
-    📲 Install App
-  </button>
+  <!-- Action Buttons -->
+  <div class="ws-action-buttons">
+    <!-- Install App -->
+    <button class="ws-action-btn" onclick="handleInstall()">
+      📲 Install App
+    </button>
+
+    <!-- WebSwan Portfolio -->
+    <a class="ws-action-btn" href="https://taniad2169.github.io/WebSwan-Portfolio/" target="_blank" rel="noopener">
+      🦢 WebSwan Portfolio
+    </a>
+
+    <!-- View Our Website -->
+    <a class="ws-action-btn" href="https://www.webswandigitalsolutions.com" target="_blank" rel="noopener">
+      🌐 View Our Website
+    </a>
+
+    <!-- Meet the Founder — opens YouTube directly -->
+    <a class="ws-action-btn" href="https://youtu.be/z4L_hzXmQRA?si=kql3VY5x-Um72idr" target="_blank" rel="noopener">
+      🎬 Meet the Founder
+    </a>
+  </div>
 
   <!-- Share Link -->
-  <div style="margin-top:0.85rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;flex-wrap:wrap;position:relative;z-index:1;">
+  <div class="ws-share-row">
     <div style="
       background:rgba(12,82,96,0.6);
       border:1px solid rgba(255,255,255,0.3);
@@ -430,7 +483,9 @@
   </div>
 </div>
 
-<!-- ══ FORM VIEW — visible by default ══ -->
+
+
+<!-- ══ FORM VIEW ══ -->
 <div id="formView">
 
   <!-- Form -->
@@ -441,7 +496,7 @@
       <div class="ws-success" id="successMsg">
         <div class="ws-success-icon">🎉</div>
         <h2>Referral Received!</h2>
-        <p>Thank you! Carl will be in touch with your referral shortly.</p>
+        <p>Thank you! We will be in touch with your referral shortly.</p>
       </div>
 
       <!-- Form -->
@@ -589,7 +644,6 @@
     <!-- Product Cards Grid -->
     <div class="commission-grid">
 
-      <!-- Standard Website: commission on $999 (not $1398 — no commission on compliance setup) -->
       <div class="commission-card" onclick="selectProduct(this)" data-price="999" data-name="Standard Website" data-has-compliance="false" data-price-no-compliance="999">
         <div class="commission-icon">🌐</div>
         <div class="commission-product-name">Standard Website</div>
@@ -597,7 +651,6 @@
         <div class="commission-earn">You earn: <strong>$99.90</strong></div>
       </div>
 
-      <!-- Phone Application -->
       <div class="commission-card" onclick="selectProduct(this)" data-price="3500" data-name="Phone Application" data-has-compliance="false" data-price-no-compliance="3500">
         <div class="commission-icon">📱</div>
         <div class="commission-product-name">Phone Application</div>
@@ -605,7 +658,6 @@
         <div class="commission-earn">You earn: <strong>$350.00</strong></div>
       </div>
 
-      <!-- Phone Application Promo -->
       <div class="commission-card" onclick="selectProduct(this)" data-price="1064" data-name="Phone Application (Promo)" data-has-compliance="false" data-price-no-compliance="1064">
         <div class="commission-icon">📱</div>
         <div class="commission-product-name">Phone Application <span style="font-size:10px;background:rgba(255,165,0,0.4);border:1px solid #FFA500;padding:2px 6px;border-radius:8px;margin-left:3px;">PROMO</span></div>
@@ -614,7 +666,6 @@
         <div class="commission-earn">You earn: <strong>$106.40</strong></div>
       </div>
 
-      <!-- Premium Package: commission on $4,599 (no commission on compliance setup) -->
       <div class="commission-card" onclick="selectProduct(this)" data-price="4599" data-name="Premium Package" data-has-compliance="false" data-price-no-compliance="4599">
         <div class="commission-icon">⭐</div>
         <div class="commission-product-name">Premium Package</div>
@@ -622,7 +673,6 @@
         <div class="commission-earn">You earn: <strong>$459.90</strong></div>
       </div>
 
-      <!-- Ad Campaign Video -->
       <div class="commission-card" onclick="selectProduct(this)" data-price="899" data-name="Ad Campaign Video" data-has-compliance="false" data-price-no-compliance="899">
         <div class="commission-icon">🎬</div>
         <div class="commission-product-name">Ad Campaign Video</div>
@@ -630,7 +680,6 @@
         <div class="commission-earn">You earn: <strong>$89.90</strong></div>
       </div>
 
-      <!-- Landing Page: commission on $799 -->
       <div class="commission-card" onclick="selectProduct(this)" data-price="799" data-name="Landing Page" data-has-compliance="false" data-price-no-compliance="799">
         <div class="commission-icon">🖥️</div>
         <div class="commission-product-name">Landing Page</div>
@@ -638,7 +687,6 @@
         <div class="commission-earn">You earn: <strong>$79.90</strong></div>
       </div>
 
-      <!-- E-Commerce Website -->
       <div class="commission-card" onclick="selectProduct(this)" data-price="1898" data-name="E-Commerce Website" data-has-compliance="false" data-price-no-compliance="1898">
         <div class="commission-icon">🛒</div>
         <div class="commission-product-name">E-Commerce Website</div>
@@ -646,7 +694,6 @@
         <div class="commission-earn">You earn: <strong>$189.80</strong></div>
       </div>
 
-      <!-- Full Page Online Advertising Standalone -->
       <div class="commission-card" onclick="selectProduct(this)" data-price="559" data-name="Full Page Online Advertising (Standalone)" data-has-compliance="false" data-price-no-compliance="559">
         <div class="commission-icon">📢</div>
         <div class="commission-product-name">Full Page Online Advertising <span style="font-size:10px;background:rgba(45,165,181,0.4);border:1px solid #2DA5B5;padding:2px 6px;border-radius:8px;margin-left:3px;font-weight:700;">STANDALONE</span></div>
@@ -742,6 +789,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   };
 
+
+
   /* ── Lock: 7 consecutive clicks ── */
   var lockClicks = 0;
   var lockTimer  = null;
@@ -780,12 +829,14 @@ document.addEventListener('DOMContentLoaded', function() {
     calcState.hasCompliance     = card.getAttribute('data-has-compliance') === 'true';
     calcState.withCompliance    = true;
     var toggleSection = document.getElementById('complianceToggle');
-    if (calcState.hasCompliance) {
-      toggleSection.style.display = 'block';
-      document.getElementById('btnWithCompliance').classList.add('active');
-      document.getElementById('btnNoCompliance').classList.remove('active');
-    } else {
-      toggleSection.style.display = 'none';
+    if (toggleSection) {
+      if (calcState.hasCompliance) {
+        toggleSection.style.display = 'block';
+        document.getElementById('btnWithCompliance').classList.add('active');
+        document.getElementById('btnNoCompliance').classList.remove('active');
+      } else {
+        toggleSection.style.display = 'none';
+      }
     }
     updateCommissionResult();
     showCommissionPop();
@@ -846,6 +897,8 @@ document.addEventListener('DOMContentLoaded', function() {
     fields.classList.toggle('visible', select.value === 'Yes');
   }
 
+  window.toggleWebsite = toggleWebsite;
+
   document.getElementById('referralForm').addEventListener('submit', function(e) {
     e.preventDefault();
 
@@ -867,8 +920,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var bestWay   = f.best_way.value;
 
     var msg =
-      '🦢 NEW WEBSWAN REFERRAL\n' +
-      'From: Carl Jean Baptiste\n\n' +
+      '🦢 NEW WEBSWAN REFERRAL\n\n' +
       '👤 CLIENT\n' +
       'Name: ' + name + '\n' +
       'Business: ' + biz + '\n' +
@@ -883,7 +935,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     var encoded = encodeURIComponent(msg);
 
-    // SMS to first number
     var a1 = document.createElement('a');
     a1.href = 'sms:+14158770687?body=' + encoded;
     a1.style.display = 'none';
@@ -891,7 +942,6 @@ document.addEventListener('DOMContentLoaded', function() {
     a1.click();
     document.body.removeChild(a1);
 
-    // SMS to second number after short delay
     setTimeout(function() {
       var a2 = document.createElement('a');
       a2.href = 'sms:+15165785460?body=' + encoded;
@@ -901,7 +951,6 @@ document.addEventListener('DOMContentLoaded', function() {
       document.body.removeChild(a2);
     }, 1000);
 
-    // Show success
     setTimeout(function() {
       document.getElementById('referralForm').style.display = 'none';
       var successMsg = document.getElementById('successMsg');
